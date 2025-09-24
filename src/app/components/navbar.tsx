@@ -1,5 +1,9 @@
+'use client';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar(){
+    const pathname = usePathname();
     return (
         <div>
             <nav className="fixed top-0 left-0 right-0 z-50 glass-effect">
@@ -16,11 +20,20 @@ export default function Navbar(){
                             </div>
                         </div>
 
-                        <div className="hidden md:flex items-center bg-white/5 rounded-3xl p-1 backdrop-blur-sm border border-white/10 overflow-hidden">
-                            <a href="#" className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl transition-all duration-300">Home</a>
-                            <a href="#" className="px-4 py-2 text-xs font-medium text-gray-400 hover:text-white rounded-3xl transition-all duration-300">Projects</a>
-                            <a href="#" className="px-4 py-2 text-xs font-medium text-gray-400 hover:text-white rounded-3xl transition-all duration-300">Clients</a>
-                            <a href="#" className="px-4 py-2 text-xs font-medium text-gray-400 hover:text-white rounded-3xl transition-all duration-300">Analytics</a>
+                        <div className="hidden md:flex items-center bg-white/5 rounded-3xl p-1 backdrop-blur-sm border border-white/10 relative">
+                            <div className={`absolute top-1 bottom-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl transition-all duration-300 ease-in-out ${
+                                pathname === '/' ? 'left-1 w-[48px]' :
+                                pathname === '/projects' ? 'left-[53px] w-[64px]' :
+                                'opacity-0'
+                            }`}></div>
+                            <Link href="/" className={`relative z-10 px-4 py-2 text-xs font-medium transition-colors duration-300 ${
+                                pathname === '/' ? 'text-white' : 'text-gray-400 hover:text-white'
+                            }`}>Home</Link>
+                            <Link href="/projects" className={`relative z-10 px-4 py-2 text-xs font-medium transition-colors duration-300 ${
+                                pathname === '/projects' ? 'text-white' : 'text-gray-400 hover:text-white'
+                            }`}>Projects</Link>
+                            <a href="#" className="relative z-10 px-4 py-2 text-xs font-medium text-gray-400 hover:text-white transition-colors duration-300">Clients</a>
+                            <a href="#" className="relative z-10 px-4 py-2 text-xs font-medium text-gray-400 hover:text-white transition-colors duration-300">Analytics</a>
                         </div>
 
                         <div className="flex items-center space-x-2">
